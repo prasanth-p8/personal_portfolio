@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -15,19 +15,43 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
     <script>
       // Set theme before paint to avoid a flash
       (function () {
         var t = null;
-        try { t = localStorage.getItem("theme"); } catch (e) {}
-        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (!t)
+          t = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
         document.documentElement.setAttribute("data-theme", t);
+        // Hide hero parts until animations.js plays the entrance
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("anim-ready");
+          // Failsafe: never leave content hidden if a script fails
+          setTimeout(function () {
+            document.documentElement.classList.add("loaded");
+          }, 2500);
+        }
       })();
     </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="bg-fx" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="grid-fx"></span>
+    </div>
+    <div class="cursor-glow" id="glow" aria-hidden="true"></div>
 
     <header class="bar" id="bar">
       <a class="brand" href="#top" aria-label="Prasanth P, back to top">
@@ -40,12 +64,33 @@
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <button
+        id="theme"
+        class="icon-btn"
+        type="button"
+        aria-label="Switch theme"
+      >
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"
+          />
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        </svg>
       </button>
-      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button
+        id="menu"
+        class="icon-btn menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
     </header>
 
@@ -53,7 +98,9 @@
       <!-- HERO -->
       <section class="hero" id="top">
         <div class="hero-text">
-          <p class="pill"><span class="dot"></span>Available now · open to relocation</p>
+          <p class="pill">
+            <span class="dot"></span>Available now · open to relocation
+          </p>
           <h1>
             I build <span class="hl">C# &amp; .NET</span> tools that turn
             <span class="nw">30-minute</span> jobs into&nbsp;10.
@@ -65,12 +112,25 @@
             full-stack and mobile apps.
           </p>
           <div class="actions">
-            <a class="btn primary" href="https://drive.google.com/file/d/1696XR5rrQaiCjKQKg4vGuwe4ybGsJs1L" target="_blank" rel="noopener">
+            <a
+              class="btn primary"
+              href="https://drive.google.com/file/d/1JJnQsKxwutKbeVkzCAqEM0c0vDmQHIyP"
+              target="_blank"
+              rel="noopener"
+            >
               View resume
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
             </a>
             <a class="btn" href="#recent">See recent work</a>
-            <a class="btn ghost" href="https://www.ccbp.in/portfolio?uid=b723edb9-6315-4c4b-983d-fa56a5d502fe" target="_blank" rel="noopener">CCBP portfolio</a>
+            <a
+              class="btn ghost"
+              href="https://www.ccbp.in/portfolio?uid=b723edb9-6315-4c4b-983d-fa56a5d502fe"
+              target="_blank"
+              rel="noopener"
+              >CCBP portfolio</a
+            >
           </div>
         </div>
 
@@ -90,25 +150,126 @@
           </div>
           <div class="float-card fc-2">
             <span class="mono">Latest ship</span>
-            <b>FinApp · Dec 2026</b>
+            <b>timetopack.in · Dec 2026</b>
           </div>
         </div>
       </section>
 
       <dl class="facts reveal">
-        <div><dd data-count="10" data-suffix="+">10+</dd><dt>C# console apps built</dt></div>
-        <div><dd data-count="50" data-suffix="+">50+</dd><dt>Jira tickets closed per sprint</dt></div>
-        <div><dd data-count="40" data-suffix="+">40+</dd><dt>Live EXE builds released</dt></div>
-        <div><dd data-count="1000" data-suffix="+">1,000+</dd><dt>Support tickets resolved</dt></div>
+        <div>
+          <dd data-count="10" data-suffix="+">10+</dd>
+          <dt>C# console apps built</dt>
+        </div>
+        <div>
+          <dd data-count="50" data-suffix="+">50+</dd>
+          <dt>Jira tickets closed per sprint</dt>
+        </div>
+        <div>
+          <dd data-count="40" data-suffix="+">40+</dd>
+          <dt>Live EXE builds released</dt>
+        </div>
+        <div>
+          <dd data-count="1000" data-suffix="+">1,000+</dd>
+          <dt>Support tickets resolved</dt>
+        </div>
       </dl>
+
+      <div class="marquee" aria-label="Technologies I use: C#, .NET, Word VSTO, SQL Server, React, React Native, Expo, Node.js, Express, MongoDB, TypeScript, Vite, OpenAI API, Claude API, GitLab">
+        <div class="marquee-track" aria-hidden="true">
+          <span>C#</span><span>.NET</span><span>Word VSTO</span><span>SQL Server</span><span>React</span><span>React Native</span><span>Expo</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>TypeScript</span><span>Vite</span><span>OpenAI API</span><span>Claude API</span><span>GitLab</span>
+          <span>C#</span><span>.NET</span><span>Word VSTO</span><span>SQL Server</span><span>React</span><span>React Native</span><span>Expo</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>TypeScript</span><span>Vite</span><span>OpenAI API</span><span>Claude API</span><span>GitLab</span>
+        </div>
+      </div>
 
       <!-- RECENT WORK -->
       <section class="section" id="recent">
         <header class="section-head reveal">
           <p class="eyebrow mono">01 / Recent work</p>
           <h2>What I've been building lately</h2>
-          <p class="sub">Side projects from 2026, mostly mobile apps with their own APIs.</p>
+          <p class="sub">
+            A live website for a travel company, plus mobile apps with their
+            own APIs.
+          </p>
         </header>
+
+        <article class="feature feature-web reveal">
+          <div class="feature-text">
+            <p class="date mono">
+              <span class="new">Live</span> Dec 2026 · Client website
+            </p>
+            <h3>Time To Pack</h3>
+            <p>
+              The official website for a Pondicherry travel company that runs
+              group trips, tours and bike, car and van rentals. Visitors browse
+              packages and send an enquiry straight to WhatsApp, with the trip
+              details already typed in.
+            </p>
+            <ul class="points">
+              <li>
+                React 19 + Vite, pre-rendered to plain HTML at build time so
+                search engines read the full page
+              </li>
+              <li>
+                Cut mobile load time (LCP) from 4.5 s to 1.6 s with WebP
+                images, lazy loading and non-blocking fonts
+              </li>
+              <li>
+                Google Analytics 4 click tracking, Search Console, sitemap and
+                business structured data
+              </li>
+              <li>
+                Hosted on Netlify with a custom domain and auto-deploy on every
+                push
+              </li>
+            </ul>
+            <div class="scores" aria-label="Google PageSpeed mobile scores: 100 for performance, accessibility, best practices and SEO">
+              <div><b>100</b><span>Performance</span></div>
+              <div><b>100</b><span>Accessibility</span></div>
+              <div><b>100</b><span>Best practices</span></div>
+              <div><b>100</b><span>SEO</span></div>
+            </div>
+            <p class="tags">
+              <span>React 19</span><span>Vite</span><span>SEO</span
+              ><span>Google Analytics 4</span><span>Netlify</span>
+            </p>
+            <p class="links">
+              <a
+                class="btn small primary"
+                href="https://timetopack.in/"
+                target="_blank"
+                rel="noopener"
+                >Visit timetopack.in ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/timetopack"
+                target="_blank"
+                rel="noopener"
+                >Source ↗</a
+              >
+            </p>
+          </div>
+
+          <a
+            class="browser"
+            href="https://timetopack.in/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open timetopack.in"
+          >
+            <div class="browser-bar">
+              <i></i><i></i><i></i>
+              <span>timetopack.in</span>
+            </div>
+            <img
+              src="timetopack.jpg"
+              width="800"
+              height="609"
+              loading="lazy"
+              alt="Time To Pack home page: 'Pack your bag. We've planned the rest.' over a photo of a travel group on a beach"
+            />
+          </a>
+        </article>
 
         <article class="feature reveal">
           <div class="feature-text">
@@ -120,17 +281,42 @@
               MPIN, fingerprint login, and email OTP for sensitive changes.
             </p>
             <ul class="points">
-              <li>Expo + React Native app with Expo Router, React Query and Zustand</li>
-              <li>Node/Express API on MongoDB, JWT sessions, rate limiting and Zod validation</li>
-              <li>Only hashes of device tokens stored; up to 5 phones per account</li>
+              <li>
+                Expo + React Native app with Expo Router, React Query and
+                Zustand
+              </li>
+              <li>
+                Node/Express API on MongoDB, JWT sessions, rate limiting and Zod
+                validation
+              </li>
+              <li>
+                Only hashes of device tokens stored; up to 5 phones per account
+              </li>
             </ul>
             <p class="tags">
-              <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span>
+              <span>React Native</span><span>Expo</span><span>TypeScript</span
+              ><span>Node.js</span><span>MongoDB</span>
             </p>
             <p class="links">
-              <a class="btn small primary" href="https://github.com/prasanth-p8/finapp-mobile/releases/latest/download/FinApp.apk">Download APK</a>
-              <a class="link" href="https://github.com/prasanth-p8/finapp-mobile" target="_blank" rel="noopener">App source ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/finapp-api" target="_blank" rel="noopener">API source ↗</a>
+              <a
+                class="btn small primary"
+                href="https://github.com/prasanth-p8/finapp-mobile/releases/latest/download/FinApp.apk"
+                >Download APK</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/finapp-mobile"
+                target="_blank"
+                rel="noopener"
+                >App source ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/finapp-api"
+                target="_blank"
+                rel="noopener"
+                >API source ↗</a
+              >
             </p>
           </div>
 
@@ -150,8 +336,16 @@
                 <div><span>≡</span>History</div>
               </div>
               <p class="ph-label">Recent</p>
-              <div class="ph-tx"><span class="av">A</span><div>Arun<small>Today</small></div><b class="neg">−₹250</b></div>
-              <div class="ph-tx"><span class="av">K</span><div>Kavya<small>Yesterday</small></div><b class="pos">+₹1,200</b></div>
+              <div class="ph-tx">
+                <span class="av">A</span>
+                <div>Arun<small>Today</small></div>
+                <b class="neg">−₹250</b>
+              </div>
+              <div class="ph-tx">
+                <span class="av">K</span>
+                <div>Kavya<small>Yesterday</small></div>
+                <b class="pos">+₹1,200</b>
+              </div>
             </div>
           </div>
         </article>
@@ -164,13 +358,28 @@
             </div>
             <h3>Travel Planner</h3>
             <p>
-              A mobile trip-planning app with account sign-up and login, backed by
-              its own Express and MongoDB API.
+              A mobile trip-planning app with account sign-up and login, backed
+              by its own Express and MongoDB API.
             </p>
-            <p class="tags"><span>Expo</span><span>TypeScript</span><span>Express</span><span>MongoDB</span></p>
+            <p class="tags">
+              <span>Expo</span><span>TypeScript</span><span>Express</span
+              ><span>MongoDB</span>
+            </p>
             <p class="links">
-              <a class="link" href="https://github.com/prasanth-p8/Travel_Planner" target="_blank" rel="noopener">App source ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/Travel_Planner_Backend" target="_blank" rel="noopener">API source ↗</a>
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/Travel_Planner"
+                target="_blank"
+                rel="noopener"
+                >App source ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/Travel_Planner_Backend"
+                target="_blank"
+                rel="noopener"
+                >API source ↗</a
+              >
             </p>
           </article>
 
@@ -179,14 +388,20 @@
               <span class="glyph" aria-hidden="true">₹</span>
               <p class="date mono">Feb 2026</p>
             </div>
-            <h3>Time To Pack</h3>
+            <h3>Package Calculator</h3>
             <p>
-              A tour-package cost calculator for a travel agency. Pick people,
+              A tour-package cost calculator for Time To Pack. Pick people,
               days, transport and room sharing; get a full cost breakdown.
             </p>
             <p class="tags"><span>React</span><span>JavaScript</span></p>
             <p class="links">
-              <a class="link" href="https://github.com/prasanth-p8/Package_Calculator" target="_blank" rel="noopener">Source ↗</a>
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/Package_Calculator"
+                target="_blank"
+                rel="noopener"
+                >Source ↗</a
+              >
             </p>
           </article>
 
@@ -200,7 +415,9 @@
               At Integra I added OpenAI and Claude API features to existing
               document tools, replacing manual steps in the production workflow.
             </p>
-            <p class="tags"><span>C#</span><span>OpenAI API</span><span>Claude API</span></p>
+            <p class="tags">
+              <span>C#</span><span>OpenAI API</span><span>Claude API</span>
+            </p>
           </article>
         </div>
       </section>
@@ -222,15 +439,33 @@
               <p class="date mono">Sep 2024 – present</p>
             </div>
             <ul class="points">
-              <li>Built C# console applications and Word (VSTO) functionality that style, structure and generate production documents and reports.</li>
-              <li>Closed 50+ Jira tickets per sprint across new features, enhancements and bug fixes.</li>
-              <li>Resolved 1,000+ production support tickets and released 40+ live builds through GitLab.</li>
-              <li>Maintain SQL Server databases: user access, removals and version tracking.</li>
-              <li>Added OpenAI and Claude API features to existing tools to automate manual steps.</li>
+              <li>
+                Built C# console applications and Word (VSTO) functionality that
+                style, structure and generate production documents and reports.
+              </li>
+              <li>
+                Closed 50+ Jira tickets per sprint across new features,
+                enhancements and bug fixes.
+              </li>
+              <li>
+                Resolved 1,000+ production support tickets and released 40+ live
+                builds through GitLab.
+              </li>
+              <li>
+                Maintain SQL Server databases: user access, removals and version
+                tracking.
+              </li>
+              <li>
+                Added OpenAI and Claude API features to existing tools to
+                automate manual steps.
+              </li>
             </ul>
           </article>
 
-          <figure class="chart reveal" aria-label="Processing time per document dropped from about 30 minutes to about 10 minutes">
+          <figure
+            class="chart reveal"
+            aria-label="Processing time per document dropped from about 30 minutes to about 10 minutes"
+          >
             <figcaption>Processing time per document</figcaption>
             <div class="bar-row">
               <span>Before</span>
@@ -243,7 +478,10 @@
               <b>10 min</b>
             </div>
             <p class="big"><b>3×</b> faster</p>
-            <p>From 10+ C# console apps that style, structure and generate production documents.</p>
+            <p>
+              From 10+ C# console apps that style, structure and generate
+              production documents.
+            </p>
           </figure>
         </div>
       </section>
@@ -258,20 +496,56 @@
         <div class="proj-grid">
           <article class="card reveal">
             <h3>NxtWatch</h3>
-            <p>Video streaming app with login, Trending and Gaming categories, saved videos, search and a light/dark theme.</p>
-            <p class="tags"><span>React</span><span>Context</span><span>styled-components</span></p>
+            <p>
+              Video streaming app with login, Trending and Gaming categories,
+              saved videos, search and a light/dark theme.
+            </p>
+            <p class="tags">
+              <span>React</span><span>Context</span
+              ><span>styled-components</span>
+            </p>
             <p class="links">
-              <a class="link" href="https://mynewyoutube.ccbp.tech/" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/ASSIGNMENT-7-Nxt-Watch" target="_blank" rel="noopener">Code ↗</a>
+              <a
+                class="link"
+                href="https://mynewyoutube.ccbp.tech/"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/ASSIGNMENT-7-Nxt-Watch"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
             </p>
           </article>
           <article class="card reveal">
             <h3>SpicyCravings</h3>
-            <p>Restaurant ordering app with cart management, order history and JWT authentication.</p>
-            <p class="tags"><span>React</span><span>Node.js</span><span>SQLite</span><span>JWT</span></p>
+            <p>
+              Restaurant ordering app with cart management, order history and
+              JWT authentication.
+            </p>
+            <p class="tags">
+              <span>React</span><span>Node.js</span><span>SQLite</span
+              ><span>JWT</span>
+            </p>
             <p class="links">
-              <a class="link" href="https://spicy-cravings.vercel.app/" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/spicy_cravings" target="_blank" rel="noopener">Code ↗</a>
+              <a
+                class="link"
+                href="https://spicy-cravings.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/spicy_cravings"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
             </p>
           </article>
           <article class="card reveal">
@@ -279,8 +553,20 @@
             <p>Chat UI with message likes, @mentions and an emoji picker.</p>
             <p class="tags"><span>React</span><span>React Bootstrap</span></p>
             <p class="links">
-              <a class="link" href="https://prasanth-chat-app.vercel.app" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/prasanth-chat-app" target="_blank" rel="noopener">Code ↗</a>
+              <a
+                class="link"
+                href="https://prasanth-chat-app.vercel.app"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/prasanth-chat-app"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
             </p>
           </article>
           <article class="card reveal">
@@ -288,30 +574,83 @@
             <p>A responsive movie browsing app in the style of Netflix.</p>
             <p class="tags"><span>React</span><span>CSS</span></p>
             <p class="links">
-              <a class="link" href="https://prasanthnetflix.ccbp.tech/" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/PRASANTH-MOVIES-APP-NETFLIX-CLONE-" target="_blank" rel="noopener">Code ↗</a>
+              <a
+                class="link"
+                href="https://prasanthnetflix.ccbp.tech/"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/PRASANTH-MOVIES-APP-NETFLIX-CLONE-"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
             </p>
           </article>
           <article class="card reveal">
             <h3>Mahjong game</h3>
-            <p>Card-matching game with score, timer and sound effects for every action.</p>
+            <p>
+              Card-matching game with score, timer and sound effects for every
+              action.
+            </p>
             <p class="tags"><span>React</span><span>JavaScript</span></p>
             <p class="links">
-              <a class="link" href="https://prasanth-mahjong-game.vercel.app" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/Mahjong-Game-App" target="_blank" rel="noopener">Code ↗</a>
+              <a
+                class="link"
+                href="https://prasanth-mahjong-game.vercel.app"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/Mahjong-Game-App"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
             </p>
           </article>
           <article class="card reveal">
             <h3>Know Weather</h3>
-            <p>Current weather for any city via the OpenWeather API, with a dark/light mode.</p>
-            <p class="tags"><span>React</span><span>React Router</span><span>OpenWeather</span></p>
+            <p>
+              Current weather for any city via the OpenWeather API, with a
+              dark/light mode.
+            </p>
+            <p class="tags">
+              <span>React</span><span>React Router</span
+              ><span>OpenWeather</span>
+            </p>
             <p class="links">
-              <a class="link" href="https://know-weather-app.vercel.app" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link" href="https://github.com/prasanth-p8/know_weather_app" target="_blank" rel="noopener">Code ↗</a>
+              <a
+                class="link"
+                href="https://know-weather-app.vercel.app"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              >
+              <a
+                class="link"
+                href="https://github.com/prasanth-p8/know_weather_app"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
             </p>
           </article>
         </div>
-        <p class="more reveal"><a class="link" href="https://github.com/prasanth-p8" target="_blank" rel="noopener">All repositories on GitHub ↗</a></p>
+        <p class="more reveal">
+          <a
+            class="link"
+            href="https://github.com/prasanth-p8"
+            target="_blank"
+            rel="noopener"
+            >All repositories on GitHub ↗</a
+          >
+        </p>
       </section>
 
       <!-- SKILLS -->
@@ -321,12 +660,45 @@
           <h2>Tools I use</h2>
         </header>
         <div class="skills">
-          <div class="skill reveal"><h3>Languages</h3><p class="tags"><span>C#</span><span>JavaScript</span><span>TypeScript</span><span>Python</span></p></div>
-          <div class="skill reveal"><h3>Backend</h3><p class="tags"><span>.NET Framework</span><span>Word VSTO</span><span>Node.js</span><span>Express</span></p></div>
-          <div class="skill reveal"><h3>AI</h3><p class="tags"><span>OpenAI API</span><span>Claude API</span></p></div>
-          <div class="skill reveal"><h3>Databases</h3><p class="tags"><span>SQL Server</span><span>MongoDB</span><span>SQLite</span></p></div>
-          <div class="skill reveal"><h3>Frontend &amp; mobile</h3><p class="tags"><span>React</span><span>React Native</span><span>Expo</span><span>HTML/CSS/SCSS</span><span>Bootstrap</span></p></div>
-          <div class="skill reveal"><h3>Tools &amp; process</h3><p class="tags"><span>Git</span><span>GitLab</span><span>Jira</span><span>Scrum</span><span>Visual Studio</span></p></div>
+          <div class="skill reveal">
+            <h3>Languages</h3>
+            <p class="tags">
+              <span>C#</span><span>JavaScript</span><span>TypeScript</span
+              ><span>Python</span>
+            </p>
+          </div>
+          <div class="skill reveal">
+            <h3>Backend</h3>
+            <p class="tags">
+              <span>.NET Framework</span><span>Word VSTO</span
+              ><span>Node.js</span><span>Express</span>
+            </p>
+          </div>
+          <div class="skill reveal">
+            <h3>AI</h3>
+            <p class="tags"><span>OpenAI API</span><span>Claude API</span></p>
+          </div>
+          <div class="skill reveal">
+            <h3>Databases</h3>
+            <p class="tags">
+              <span>SQL Server</span><span>MongoDB</span><span>SQLite</span>
+            </p>
+          </div>
+          <div class="skill reveal">
+            <h3>Frontend &amp; mobile</h3>
+            <p class="tags">
+              <span>React</span><span>React Native</span><span>Expo</span
+              ><span>Vite</span><span>HTML/CSS/SCSS</span><span>Bootstrap</span>
+            </p>
+          </div>
+          <div class="skill reveal">
+            <h3>Tools &amp; process</h3>
+            <p class="tags">
+              <span>Git</span><span>GitLab</span><span>Jira</span
+              ><span>Scrum</span><span>Visual Studio</span><span>Netlify</span
+              ><span>Google Analytics</span><span>Search Console</span>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -340,7 +712,10 @@
           <article class="card reveal">
             <p class="date mono">2015 – 2019</p>
             <h3>B.E. Computer Science Engineering</h3>
-            <p class="meta">Alpha College of Engineering &amp; Technology, Puducherry · CGPA 7.59</p>
+            <p class="meta">
+              Alpha College of Engineering &amp; Technology, Puducherry · CGPA
+              7.59
+            </p>
           </article>
           <article class="card reveal">
             <p class="date mono">Dec 2022 – Jul 2024</p>
@@ -354,12 +729,30 @@
       <section class="contact reveal" id="contact">
         <p class="eyebrow mono">06 / Contact</p>
         <h2>Let's build something<br />that saves people time.</h2>
-        <p class="lead">Open to full-time roles. Available to join immediately.</p>
-        <a class="mail" href="mailto:prasanthberlin@gmail.com">prasanthberlin@gmail.com</a>
+        <p class="lead">
+          Open to full-time roles. Available to join immediately.
+        </p>
+        <a class="mail" href="mailto:prasanthberlin@gmail.com"
+          >prasanthberlin@gmail.com</a
+        >
         <ul class="contact-links">
           <li><a href="tel:+918610972489">+91 86109 72489</a></li>
-          <li><a href="https://www.linkedin.com/in/p-prasanth/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-          <li><a href="https://github.com/prasanth-p8" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/p-prasanth/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn ↗</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/prasanth-p8"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </li>
           <li><span>Puducherry, India</span></li>
         </ul>
       </section>
@@ -370,5 +763,6 @@
       <a href="#top" class="link">Back to top ↑</a>
     </footer>
     <script src="script.js"></script>
+    <script src="animations.js"></script>
   </body>
 </html>
