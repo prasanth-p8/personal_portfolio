@@ -66,6 +66,8 @@
         font-size: 7.4pt; font-weight: 800; letter-spacing: 0.5px; vertical-align: 1px;
       }
 
+      .new.demo { background: #ececf0; color: #44454d; }
+
       .skills { display: grid; grid-template-columns: 34mm 1fr; gap: 3px 10px; }
       .skills dt { font-weight: 700; }
       .skills dd { margin: 0; color: #333; }
@@ -92,29 +94,54 @@
 
       <h2>Summary</h2>
       <p class="summary">
-        Software developer with 2+ years at Integra Software Service building C# and Word (VSTO)
+        Software developer with 2+ years of experience at Integra Software Service, building C# and Word (VSTO)
         automation, maintaining SQL Server and shipping live releases, including OpenAI and Claude API
-        features in production tools. Outside work I build and ship full-stack web and mobile apps,
-        most recently a live, SEO-optimised website for a travel company that scores 100 in all four
-        Google PageSpeed categories on mobile.
+        features in production tools. I also build and ship full-stack web and mobile apps:
+        a food ordering app, a mobile banking app and a live client website.
       </p>
 
       <h2>Experience</h2>
       <div class="item">
         <div class="row">
           <h3>Associate Technology, L2 <small>· Integra Software Service</small></h3>
-          <span class="when">Sep 2024 – Present</span>
+          <span class="when">Sep 2024 – Nov 2026</span>
         </div>
         <ul>
           <li>Built 10+ C# console applications and Word (VSTO) features that style, structure and generate production documents and reports, cutting processing time per document from about 30 to 10 minutes.</li>
           <li>Added OpenAI and Claude API features to existing tools to automate manual production steps.</li>
           <li>Closed 50+ Jira tickets per two-week sprint across new features, enhancements and bug fixes.</li>
           <li>Resolved 1,000+ production support tickets and released 40+ live EXE builds through GitLab.</li>
-          <li>Maintain SQL Server databases: user access, removals and version tracking.</li>
+          <li>Maintained SQL Server databases: user access, removals and version tracking.</li>
         </ul>
       </div>
 
       <h2>Projects</h2>
+      <div class="item">
+        <div class="row">
+          <h3>Spicy Cravings – online food ordering app <span class="new demo">DEMO</span></h3>
+          <span class="when">Dec 2026</span>
+        </div>
+        <p class="sub"><a href="https://spicy-cravings.vercel.app/">spicy-cravings.vercel.app</a> · <a href="https://github.com/prasanth-p8/spicy_cravings">github.com/prasanth-p8/spicy_cravings</a> · <a href="https://github.com/prasanth-p8/Spicy_Cravings_Backend">Spicy_Cravings_Backend</a></p>
+        <ul>
+          <li>Full-stack app with menu search and filters, cart, coupons, saved addresses, order history and reordering.</li>
+          <li>Express API with password and Google sign-in, JWT, bcrypt and email reset codes; bills are recalculated server-side.</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> React 18, Redux Toolkit, SCSS, Node.js, Express, SQLite (Turso), Vercel, Render</p>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <h3>FinApp – UPI-style mobile banking app <span class="new demo">DEMO</span></h3>
+          <span class="when">Dec 2026</span>
+        </div>
+        <p class="sub"><a href="https://github.com/prasanth-p8/finapp-mobile">github.com/prasanth-p8/finapp-mobile</a> · <a href="https://github.com/prasanth-p8/finapp-api">finapp-api</a></p>
+        <ul>
+          <li>Android app to send demo money by mobile number, UPI ID or QR code, with MPIN, fingerprint login and email OTP.</li>
+          <li>Node/Express API with JWT sessions, rate limiting, Zod validation and hashed device tokens (up to 5 phones per account).</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> React Native, Expo, TypeScript, React Query, Zustand, Node.js, Express, MongoDB</p>
+      </div>
+
       <div class="item">
         <div class="row">
           <h3>Time To Pack – travel company website <span class="new">LIVE</span></h3>
@@ -122,57 +149,37 @@
         </div>
         <p class="sub"><a href="https://timetopack.in">timetopack.in</a> · <a href="https://github.com/prasanth-p8/timetopack">github.com/prasanth-p8/timetopack</a></p>
         <ul>
-          <li>Built the official website for a Pondicherry travel company: tour packages with a season switch, rental and activity price cards, photo gallery, Google reviews and FAQ.</li>
-          <li>Enquiries open WhatsApp with the trip, group size and dates already typed in, so the business needs no backend or database.</li>
-          <li>Pre-rendered pages to HTML and optimised images and fonts: PageSpeed mobile 100/100/100/100, load time 4.5 s → 1.6 s.</li>
-          <li>Set up GA4 click tracking, Search Console, sitemap, structured data, custom domain and Netlify auto-deploys.</li>
+          <li>Official site for a Pondicherry travel company; enquiries open WhatsApp with trip, group size and dates already typed in.</li>
+          <li>Pre-rendered HTML and optimised images: PageSpeed mobile 100/100/100/100, load time cut from 4.5 s to 1.6 s.</li>
         </ul>
-        <p class="stack"><b>Stack:</b> React 19, Vite, JavaScript, CSS, Netlify, Google Analytics 4, Search Console</p>
+        <p class="stack"><b>Stack:</b> React 19, Vite, Netlify, Google Analytics 4, Search Console</p>
       </div>
 
       <div class="item">
         <div class="row">
-          <h3>FinApp – UPI-style mobile banking demo</h3>
+          <h3>Gain Media – media agency website <span class="new demo">DEMO</span></h3>
           <span class="when">Dec 2026</span>
         </div>
-        <p class="sub"><a href="https://github.com/prasanth-p8/finapp-mobile">github.com/prasanth-p8/finapp-mobile</a> · <a href="https://github.com/prasanth-p8/finapp-api">finapp-api</a></p>
+        <p class="sub"><a href="https://gain-media.pages.dev/">gain-media.pages.dev</a> · <a href="https://github.com/prasanth-p8/gainmedia">github.com/prasanth-p8/gainmedia</a></p>
         <ul>
-          <li>Android app to send demo money by mobile number, UPI ID or QR code, with per-device MPIN, fingerprint login and email OTP for sensitive changes.</li>
-          <li>Node/Express API with JWT sessions, rate limiting, Zod validation and hashed device tokens (up to 5 phones per account).</li>
+          <li>Site for a Puducherry media agency: services, prices, reels and poster gallery, with enquiries through WhatsApp.</li>
+          <li>Three.js 3D hero loaded on demand, with a lighter animated fallback for devices without WebGL.</li>
         </ul>
-        <p class="stack"><b>Stack:</b> React Native, Expo, TypeScript, React Query, Zustand, Node.js, Express, MongoDB</p>
+        <p class="stack"><b>Stack:</b> React 19, Vite, Three.js, Motion, Cloudflare Pages</p>
       </div>
 
-      <div class="two">
-        <div class="item">
-          <div class="row">
-            <h3>Travel Planner</h3>
-            <span class="when">Mar 2026</span>
-          </div>
-          <p>Mobile trip-planning app with sign-up and login, backed by its own REST API.</p>
-          <p class="stack"><b>Stack:</b> Expo, TypeScript, Express, MongoDB</p>
-        </div>
-        <div class="item">
-          <div class="row">
-            <h3>Package Calculator</h3>
-            <span class="when">Feb 2026</span>
-          </div>
-          <p>Tour-package cost calculator for Time To Pack with a full cost breakdown per person.</p>
-          <p class="stack"><b>Stack:</b> React, JavaScript</p>
-        </div>
-      </div>
       <div class="item">
-        <p><b>Earlier web apps:</b> SpicyCravings (restaurant ordering with JWT auth; React, Node.js, SQLite), NxtWatch (video streaming UI; React, Context), plus a chat app, Mahjong game and weather app – all live on Vercel/CCBP.</p>
+        <p><b>Also built:</b> <a href="https://github.com/prasanth-p8/personal_portfolio">3D portfolio site</a> (JavaScript, CSS 3D), Travel Planner (Expo, Express), Package Calculator and NxtWatch (React).</p>
       </div>
 
       <h2>Skills</h2>
       <dl class="skills">
         <dt>Languages</dt><dd>C#, JavaScript, TypeScript, Python</dd>
-        <dt>Backend</dt><dd>.NET Framework, Word VSTO, Node.js, Express, REST APIs, JWT</dd>
-        <dt>Frontend &amp; mobile</dt><dd>React, React Native, Expo, Vite, HTML, CSS/SCSS, Bootstrap</dd>
+        <dt>Backend</dt><dd>.NET Framework, Visual Studio, Word VSTO, Node.js, Express, REST APIs, JWT</dd>
+        <dt>Frontend &amp; mobile</dt><dd>React, Redux Toolkit, Three.js, React Native, Expo, Vite, HTML, CSS/SCSS, Bootstrap</dd>
         <dt>AI</dt><dd>OpenAI API, Claude API</dd>
-        <dt>Databases</dt><dd>SQL Server (SSMS), MongoDB, SQLite</dd>
-        <dt>Web &amp; tooling</dt><dd>SEO, Google Analytics 4, Search Console, Netlify, Git, GitLab, Jira, Scrum, Visual Studio</dd>
+        <dt>Databases</dt><dd>SQL Server (SSMS), MongoDB, SQLite / Turso</dd>
+        <dt>Web &amp; tooling</dt><dd>SEO, Google Analytics 4, Search Console, Netlify, Vercel, Cloudflare Pages, Git, GitLab, Jira, Scrum</dd>
       </dl>
 
       <h2>Education</h2>

@@ -33,50 +33,6 @@
     }
   }
 
-  // ---- Photo: spinning ring + mouse parallax ----
-  var art = document.querySelector(".hero-art");
-  var photo = document.querySelector(".photo-wrap");
-  if (art && photo) {
-    var ring = document.createElement("span");
-    ring.className = "photo-ring";
-    ring.setAttribute("aria-hidden", "true");
-    photo.parentNode.insertBefore(ring, photo);
-    if (finePointer && !reduce) {
-      var hero = document.querySelector(".hero");
-      hero.addEventListener("mousemove", function (e) {
-        var r = hero.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        art.classList.add("tracking");
-        art.style.transform = "perspective(900px) rotateY(" + x * 10 + "deg) rotateX(" + -y * 10 + "deg)";
-        art.querySelectorAll(".float-card").forEach(function (c, n) {
-          var d = n ? -18 : 18;
-          c.style.translate = x * d + "px " + y * d + "px";
-        });
-      });
-      hero.addEventListener("mouseleave", function () {
-        art.style.transform = "";
-        art.querySelectorAll(".float-card").forEach(function (c) { c.style.translate = ""; });
-      });
-    }
-  }
-
-  // ---- Rotating skills in the floating card ----
-  var swapTarget = document.querySelector(".fc-1 b");
-  if (swapTarget && !reduce) {
-    var roles = ["C# · .NET · React", "Word VSTO automation", "React Native apps", "SQL Server", "OpenAI & Claude APIs"];
-    var k = 0;
-    swapTarget.classList.add("swap");
-    setInterval(function () {
-      swapTarget.classList.add("out");
-      setTimeout(function () {
-        k = (k + 1) % roles.length;
-        swapTarget.textContent = roles[k];
-        swapTarget.classList.remove("out");
-      }, 350);
-    }, 2600);
-  }
-
   // ---- Varied reveal directions ----
   function addClass(sel, cls) {
     document.querySelectorAll(sel).forEach(function (el) { el.classList.add(cls); });
@@ -162,6 +118,63 @@
       });
       btn.addEventListener("mouseleave", function () { btn.style.transform = ""; });
     });
+  }
+
+  // ---- 3D: cubes beside section titles, previews that turn on scroll ----
+  if (!reduce) {
+    var faces = {
+      projects: ["Web", "App", "API", "3D", "UI", "UX"],
+      experience: ["C#", ".NET", "Word", "SQL", "AI", "Git"],
+      more: ["JS", "CSS", "API", "HTML", "Git", "UI"],
+      skills: ["C#", "TS", "SQL", "JS", "AI", "Py"],
+      education: ["B.E.", "MERN", "CSE", "Code", "2019", "2024"]
+    };
+    Object.keys(faces).forEach(function (id) {
+      var head = document.querySelector("#" + id + " .section-head");
+      if (!head) return;
+      var stage = document.createElement("div");
+      var cube = document.createElement("div");
+      stage.className = "cube-stage";
+      stage.setAttribute("aria-hidden", "true");
+      cube.className = "cube turn";
+      faces[id].forEach(function (label) {
+        var side = document.createElement("span");
+        side.textContent = label;
+        cube.appendChild(side);
+      });
+      stage.appendChild(cube);
+      head.appendChild(stage);
+    });
+
+    // --s: -1 when the element enters at the bottom, 1 when it leaves at the top
+    document.querySelectorAll(".browser, .phone").forEach(function (el) { el.classList.add("turn"); });
+    var turning = [];
+    var queued = false;
+    function turn() {
+      queued = false;
+      var h = window.innerHeight;
+      var spots = turning.map(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        return Math.max(-1, Math.min(1, 1 - (r.top + r.height / 2) / (h / 2)));
+      });
+      turning.forEach(function (el, n) { el.style.setProperty("--s", spots[n].toFixed(3)); });
+    }
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(turn); }
+    }
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var at = turning.indexOf(en.target);
+          if (en.isIntersecting && at < 0) turning.push(en.target);
+          if (!en.isIntersecting && at >= 0) turning.splice(at, 1);
+        });
+        queue();
+      }, { rootMargin: "120px" });
+      document.querySelectorAll(".turn").forEach(function (el) { near.observe(el); });
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+    }
   }
 
   // ---- Play the entrance once fonts are ready ----
